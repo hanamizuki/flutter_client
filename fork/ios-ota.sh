@@ -34,6 +34,9 @@ if ((publish)); then
   : "${FLUXER_OTA_DIR:?set it in $env_file}" "${FLUXER_OTA_URL:?set it in $env_file}"
 fi
 
+# The native build hooks run cargo. Homebrew's rustup is keg-only, so its cargo isn't on PATH by default.
+command -v cargo >/dev/null || PATH="$(brew --prefix rustup)/bin:$PATH"
+
 # dart_sdk is a path dependency and fluxer holds the native markdown parser; a fresh clone or worktree has neither.
 git submodule update --init
 # Writes the gitignored module switch files (billing on, FCM off), as upstream's iOS CI does;
