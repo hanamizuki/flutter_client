@@ -9,12 +9,15 @@ server fork is [hanamizuki/fluxer](https://github.com/hanamizuki/fluxer).
 
 | Branch | What it is |
 |---|---|
-| `canary`, `beta`, `stable` | Upstream's branches as they were when we forked. Don't commit to them or update them: pushing to them starts upstream's CI in this fork. |
+| `canary`, `beta`, `stable` | Upstream's branches as they were when we forked. We don't commit to them or keep them current; upstream changes are merged straight into `hana`. |
 | `hana` | Upstream `canary` plus our changes. The app is built from here. |
 | feature branches | One per change, opened as a pull request into `hana`. |
 
 We follow upstream **`canary`**. To see all of our changes:
 `git diff upstream/canary...hana --stat`.
+
+GitHub keeps the workflows that came with the fork disabled, so upstream's CI
+doesn't run here.
 
 Host names, addresses and paths of our machines never go into this public
 repository. The scripts read them from a private env file (`FLUXER_FORK_ENV`,
