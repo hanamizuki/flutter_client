@@ -49,6 +49,11 @@ Build and try the result (below) before merging the pull request.
 
 ## Build and publish
 
+A fresh clone or worktree first needs the submodules (`dart_sdk`, `fluxer`),
+the module switch files from `dart tool/configure_build.dart --profile=ios-store`
+and the generated Riverpod files from `dart run build_runner build` (see
+CONTRIBUTING.md). The script does all three itself.
+
 ```sh
 fork/ios-ota.sh                 # build, package and publish to the install page
 fork/ios-ota.sh --no-publish    # build and package only: build/ota/Fluxer.ipa

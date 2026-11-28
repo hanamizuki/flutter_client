@@ -34,6 +34,15 @@ if ((publish)); then
   : "${FLUXER_OTA_DIR:?set it in $env_file}" "${FLUXER_OTA_URL:?set it in $env_file}"
 fi
 
+# dart_sdk is a path dependency and fluxer holds the native markdown parser; a fresh clone or worktree has neither.
+git submodule update --init
+# Writes the gitignored module switch files (billing on, FCM off), as upstream's iOS CI does;
+# ios-store is the same profile as dev.
+dart tool/configure_build.dart --profile=ios-store
+flutter pub get
+# Riverpod's generated *.g.dart files aren't committed (CONTRIBUTING.md, "Build generated files").
+dart run build_runner build
+
 # iOS only replaces an installed app when the build number goes up, and a timestamp always does.
 build_number="$(date +%Y%m%d.%H%M)"
 flutter build ios --release --flavor stable \
